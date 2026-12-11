@@ -38,6 +38,13 @@ export function generateStaticParams() {
   return LOCALES.map((lang) => ({ lang }));
 }
 
+/**
+ * The picture LinkedIn, iMessage, Slack, etc. show when someone shares a link.
+ * Without one they pick an image off the page, which was the NVIDIA logo in the
+ * partners strip. Pages inherit it unless they set their own openGraph.
+ */
+const SHARE_IMAGE = { url: "/og-image.png", width: 1200, height: 630, alt: "Agrivanna" };
+
 // Defaults for every page; each page sets its own title and alternates.
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { lang } = await params;
@@ -54,7 +61,9 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
       description: t.meta.ogDescription,
       type: "website",
       locale: OG_LOCALE[lang],
+      images: [SHARE_IMAGE],
     },
+    twitter: { card: "summary_large_image", images: [SHARE_IMAGE] },
   };
 }
 

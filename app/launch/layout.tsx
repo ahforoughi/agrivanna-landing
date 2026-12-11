@@ -11,6 +11,10 @@ export const metadata: Metadata = {
   description: "Leave your details and we'll set you up.",
   icons: { icon: "/logos/logo-mark.png" },
   robots: { index: false, follow: false },
+  // Same share picture (the logo card) as the main site, so a shared link doesn't show a random image.
+  metadataBase: new URL("https://agrivanna.com"),
+  openGraph: { images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Agrivanna" }] },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {
